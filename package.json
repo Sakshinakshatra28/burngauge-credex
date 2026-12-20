@@ -1,0 +1,36 @@
+{
+  "name": "burngauge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BurnGauge — LLM API Cost Optimizer for Meterline",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --workspace=server\" \"npm run dev --workspace=client\"",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=client",
+    "lint": "eslint .",
+    "typecheck": "npm run build --workspace=shared && npm run typecheck --workspace=server && npm run typecheck --workspace=client",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.20.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^15.15.0",
+    "rollup": "npm:@rollup/wasm-node@^4.71.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0",
+    "vitest": "^3.0.5"
+  },
+  "overrides": {
+    "@babel/core": "7.29.16",
+    "@babel/helpers": "7.29.16",
+    "rollup": "$rollup"
+  }
+}
